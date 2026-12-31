@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Private credentials
+.env
+*.key
+secrets.json
+
+# Trading logs
+chronos_trades.csv
+*.log
+
+# Virtual environment
+venv/
+.venv/
+
+# Temporary files
+*.tmp
+.DS_Store
