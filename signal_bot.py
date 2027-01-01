@@ -9,7 +9,7 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 MARKETS = {
     "EURUSD": "EURUSD=X",
-    "GOLD": "XAUUSD=X",
+    "GOLD": "GC=F",
     "BTCUSD": "BTC-USD"
 }
 
@@ -24,8 +24,8 @@ def calculate_rsi(data, period=14):
 def analyse(name, ticker):
     data = yf.download(
         ticker,
-        period="30d",
-        interval="15m",
+        period="60d",
+        interval="1h",
         progress=False,
         auto_adjust=True
     )
