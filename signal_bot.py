@@ -80,6 +80,12 @@ def analyse(name, ticker):
     result = (
         f"\n{name}\n"
         f"Signal: {signal}\n"
+
+        f"Trend: {trend}\n"
+        f"Confidence: {confidence}%\n"
+        f"Entry: {entry:.5f}\n"
+        f"Stop Loss: {stop:.5f}\n" if stop is not None else "Stop Loss: N/A\n"
+        f"Take Profit: {target:.5f}\n" if target is not None else "Take Profit: N/A\n"
         f"Market price: {price:.5f}\n"
         f"RSI: {strength:.2f}\n"
         f"Support: {support:.5f}\n"
