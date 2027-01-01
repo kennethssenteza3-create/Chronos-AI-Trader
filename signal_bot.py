@@ -51,7 +51,7 @@ def analyse(name, ticker):
     strength = float(rsi.iloc[-1])
     volatility = float(atr.iloc[-1])
 
-        if fast > slow and strength > 50 and strength < 70:
+    if fast > slow and strength > 50 and strength < 70:
         signal = "BUY"
         entry = price
         stop = entry - (1.5 * volatility)
