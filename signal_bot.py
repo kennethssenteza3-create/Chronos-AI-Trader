@@ -6,81 +6,106 @@ import pandas as pd
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
-
 MARKETS = {
     "EURUSD": "EURUSD=X",
     "GOLD": "GC=F",
     "BTCUSD": "BTC-USD"
 }
 
-
-def calculate_rsi(data, period=14):
-    change = data.diff()
-    gain = change.clip(lower=0).rolling(period).mean()
-    loss = -change.clip(upper=0).rolling(period).mean()
-    rs = gain / loss.replace(0, float("nan"))
-    return 100 - (100 / (1 + rs))
-
 def analyse(name, ticker):
-    data = yf.download(
-        ticker,
+    data = yf.Ticker(ticker).history(
         period="60d",
-        interval="1h",
-        progress=False,
-        auto_adjust=True
+        interval="1h"
     )
 
     if data.empty or len(data) < 200:
         return f"{name}: Insufficient market data."
 
     close = data["Close"]
+    high = data["High"]
+    low = data["Low"]
 
-    if isinstance(close, pd.DataFrame):
-        close = close.iloc[:, 0]
+    ema50 = close.ewm(span=50, adjust=False).mean()
+    ema200 = close.ewm(span=200, adjust=False).mean()
 
-    ema50 = close.ewm(span=50, adjust=False).mean().iloc[-1]
-    ema200 = close.ewm(span=200, adjust=False).mean().iloc[-1]
-    rsi = calculate_rsi(close).iloc[-1]
-    price = close.iloc[-1]
+    change = close.diff()
+    gain = change.clip(lower=0).rolling(14).mean()
+    loss = -change.clip(upper=0).rolling(14).mean()
 
-    if ema50 > ema200 and rsi > 50:
+    rs = gain / loss.replace(0, float("nan"))
+    rsi = 100 - (100 / (1 + rs))
+
+    previous_close = close.shift(1)
+
+    tr = pd.concat([
+        high - low,
+        (high - previous_close).abs(),
+        (low - previous_close).abs()
+    ], axis=1).max(axis=1)
+
+    atr = tr.rolling(14).mean()
+
+    price = float(close.iloc[-1])
+    fast = float(ema50.iloc[-1])
+    slow = float(ema200.iloc[-1])
+    strength = float(rsi.iloc[-1])
+    volatility = float(atr.iloc[-1])
+
+    if fast > slow and strength > 50:
         signal = "BUY"
-    elif ema50 < ema200 and rsi < 50:
+        entry = price
+        stop = entry - (1.5 * volatility)
+        target = entry + (3 * volatility)
+
+    elif fast < slow and strength < 50:
         signal = "SELL"
+        entry = price
+        stop = entry + (1.5 * volatility)
+        target = entry - (3 * volatility)
+
     else:
         signal = "WAIT"
+        entry = stop = target = None
 
-    return (
-        f"{name}\n"
-        f"Price: {price:.4f}\n"
-        f"EMA 50: {ema50:.4f}\n"
-        f"EMA 200: {ema200:.4f}\n"
-        f"RSI: {rsi:.2f}\n"
+    result = (
+        f"\n{name}\n"
         f"Signal: {signal}\n"
+        f"Market price: {price:.5f}\n"
+        f"RSI: {strength:.2f}\n"
     )
 
-def send_telegram(message):
-    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    if signal != "WAIT":
+        result += (
+            f"Entry: {entry:.5f}\n"
+            f"Stop Loss: {stop:.5f}\n"
+            f"Take Profit: {target:.5f}\n"
+            f"Risk Reward: 1:2\n"
+        )
 
-    requests.post(
-        url,
-        json={"chat_id": CHAT_ID, "text": message},
-        timeout=20
-    ).raise_for_status()
+    return result
 
 def main():
     if not TOKEN or not CHAT_ID:
-        raise ValueError("Telegram credentials are missing.")
+        raise ValueError("Telegram credentials missing.")
 
-    results = ["CHRONOS AI TRADER\n15-minute market analysis\n"]
+    messages = ["CHRONOS AI TRADER\n1-HOUR MARKET ANALYSIS"]
 
     for name, ticker in MARKETS.items():
         try:
-            results.append(analyse(name, ticker))
-        except Exception as error:
-            results.append(f"{name}: Analysis unavailable.")
+            messages.append(analyse(name, ticker))
+        except Exception:
+            messages.append(f"{name}: Analysis unavailable.")
 
-    send_telegram("\n".join(results))
+    response = requests.post(
+        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        json={
+            "chat_id": CHAT_ID,
+            "text": "\n".join(messages)
+        },
+        timeout=20
+    )
+
+    response.raise_for_status()
 
 if __name__ == "__main__":
     main()
