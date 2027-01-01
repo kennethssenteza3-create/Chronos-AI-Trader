@@ -76,21 +76,26 @@ def analyse(name, ticker):
         entry = price
         stop = None
         target = None
+        
+    entry_text = f"{entry:.5f}" if entry is not None else "N/A"
+    stop_text = f"{stop:.5f}" if stop is not None else "N/A"
+    target_text = f"{target:.5f}" if target is not None else "N/A"
 
     result = (
-        f"\n{name}\n"
+        f"CHRONOS AI TRADER\n"
+        f"1-HOUR MARKET ANALYSIS\n\n"
+        f"{market}\n"
         f"Signal: {signal}\n"
-
         f"Trend: {trend}\n"
         f"Confidence: {confidence}%\n"
-        f"Entry: {entry:.5f}\n"
-        f"Stop Loss: {stop:.5f}\n" if stop is not None else "Stop Loss: N/A\n"
-        f"Take Profit: {target:.5f}\n" if target is not None else "Take Profit: N/A\n"
+        f"Entry: {entry_text}\n"
+        f"Stop Loss: {stop_text}\n"
+        f"Take Profit: {target_text}\n"
         f"Market price: {price:.5f}\n"
         f"RSI: {strength:.2f}\n"
         f"Support: {support:.5f}\n"
-        f"Resistance: {resistance:.5f}\n"
-    )
+        f"Resistance: {resistance:.5f}\n\n"
+        )
 
     if signal != "WAIT":
         result += (
