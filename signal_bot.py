@@ -6,11 +6,13 @@ import pandas as pd
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
+
 MARKETS = {
     "EURUSD": "EURUSD=X",
-    "GOLD": "GC=F",
+    "GOLD": "XAUUSD=X",
     "BTCUSD": "BTC-USD"
 }
+
 
 def calculate_rsi(data, period=14):
     change = data.diff()
@@ -22,7 +24,7 @@ def calculate_rsi(data, period=14):
 def analyse(name, ticker):
     data = yf.download(
         ticker,
-        period="5d",
+        period="30d",
         interval="15m",
         progress=False,
         auto_adjust=True
