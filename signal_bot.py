@@ -51,24 +51,31 @@ def analyse(name, ticker):
     strength = float(rsi.iloc[-1])
     volatility = float(atr.iloc[-1])
 
+    confidence = min(95, int(50 + abs(fast - slow) / price * 1000))
+
     support = float(low.tail(50).min())
     resistance = float(high.tail(50).max())
 
-    if fast > slow and strength > 50 and strength < 70:
+    if fast > slow and 50 < strength < 70:
         signal = "BUY"
+        trend = "BULLISH"
         entry = price
         stop = entry - (1.5 * volatility)
         target = entry + (3 * volatility)
 
-    elif fast < slow and strength < 50 and strength > 30:
+    elif fast < slow and 30 < strength < 50:
         signal = "SELL"
+        trend = "BEARISH"
         entry = price
         stop = entry + (1.5 * volatility)
         target = entry - (3 * volatility)
 
     else:
         signal = "WAIT"
-        entry = stop = target = None
+        trend = "NEUTRAL"
+        entry = price
+        stop = None
+        target = None
 
     result = (
         f"\n{name}\n"
