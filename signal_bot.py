@@ -51,6 +51,9 @@ def analyse(name, ticker):
     strength = float(rsi.iloc[-1])
     volatility = float(atr.iloc[-1])
 
+    support = float(low.tail(50).min())
+    resistance = float(high.tail(50).max())
+
     if fast > slow and strength > 50 and strength < 70:
         signal = "BUY"
         entry = price
@@ -72,6 +75,8 @@ def analyse(name, ticker):
         f"Signal: {signal}\n"
         f"Market price: {price:.5f}\n"
         f"RSI: {strength:.2f}\n"
+        f"Support: {support:.5f}\n"
+        f"Resistance: {resistance:.5f}\n"
     )
 
     if signal != "WAIT":
