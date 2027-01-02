@@ -57,51 +57,50 @@ def analyse(name, ticker):
     support = float(low.tail(50).min())
     resistance = float(high.tail(50).max())
 
-if fast > slow and 50 < strength < 70 and strength > previous_rsi:
-    signal = "BUY"
-    trend = "BULLISH"
-    entry = price
-    stop = entry - (1.5 * volatility)
-    target = entry + (3 * volatility)
+    if fast > slow and 50 < strength < 70 and strength > previous_rsi:
+        signal = "BUY"
+        trend = "BULLISH"
+        entry = price
+        stop = entry - (1.5 * volatility)
+        target = entry + (3 * volatility)
 
-elif fast < slow and 30 < strength < 50 and strength < previous_rsi:
-    signal = "SELL"
-    trend = "BEARISH"
-    entry = price
-    stop = entry + (1.5 * volatility)
-    target = entry - (3 * volatility)
+    elif fast < slow and 30 < strength < 50 and strength < previous_rsi:
+        signal = "SELL"
+        trend = "BEARISH"
+        entry = price
+        stop = entry + (1.5 * volatility)
+        target = entry - (3 * volatility)
 
-else:
-    signal = "WAIT"
-    trend = "NEUTRAL"
-    entry = price
-    stop = None
-    target = None
-        
-    entry_text = f"{entry:.5f}" if entry is not None else "N/A"
+    else:
+        signal = "WAIT"
+        trend = "NEUTRAL"
+        entry = price
+        stop = None
+        target = None
+
+    entry_text = f"{entry:.5f}"
     stop_text = f"{stop:.5f}" if stop is not None else "N/A"
     target_text = f"{target:.5f}" if target is not None else "N/A"
     risk_text = "1:2" if signal != "WAIT" else "N/A"
-    
 
     result = (
-    f"CHRONOS AI TRADER\n"
-    f"1-HOUR MARKET ANALYSIS\n\n"
-    f"Market: {name}\n"
-    f"Signal: {signal}\n"
-    f"Trend: {trend}\n"
-    f"Confidence: {confidence}%\n"
-    f"Entry: {entry_text}\n"
-    f"Stop Loss: {stop_text}\n"
-    f"Take Profit: {target_text}\n"
-    f"Risk Reward: {risk_text}\n"
-    f"Market price: {price:.5f}\n"
-    f"RSI: {strength:.2f}\n"
-    f"Support: {support:.5f}\n"
-    f"Resistance: {resistance:.5f}\n\n"
-)
+        f"CHRONOS AI TRADER\n"
+        f"1-HOUR MARKET ANALYSIS\n\n"
+        f"Market: {name}\n"
+        f"Signal: {signal}\n"
+        f"Trend: {trend}\n"
+        f"Confidence: {confidence}%\n"
+        f"Entry: {entry_text}\n"
+        f"Stop Loss: {stop_text}\n"
+        f"Take Profit: {target_text}\n"
+        f"Risk Reward: {risk_text}\n"
+        f"Market price: {price:.5f}\n"
+        f"RSI: {strength:.2f}\n"
+        f"Support: {support:.5f}\n"
+        f"Resistance: {resistance:.5f}\n\n"
+    )
 
-return result 
+    return result
 
 def main():
     if not TOKEN or not CHAT_ID:
