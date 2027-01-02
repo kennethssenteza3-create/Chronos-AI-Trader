@@ -123,7 +123,7 @@ def main():
         timeout=20
     )
 
-        response.raise_for_status()
+    response.raise_for_status()
 
 if __name__ == "__main__":
     main()
