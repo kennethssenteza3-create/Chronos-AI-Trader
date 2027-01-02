@@ -57,7 +57,7 @@ def analyse(name, ticker):
     support = float(low.tail(50).min())
     resistance = float(high.tail(50).max())
 
-    if fast > slow and 50 < strength < 70 and strength > previous_rsi:
+if fast > slow and 50 < strength < 70 and strength > previous_rsi:
     signal = "BUY"
     trend = "BULLISH"
     entry = price
