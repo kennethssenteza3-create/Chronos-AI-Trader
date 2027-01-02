@@ -94,8 +94,6 @@ def analyse(name, ticker):
     risk_text = "1:2" if signal != "WAIT" else "N/A"
 
     result = (
-        f"CHRONOS AI TRADER\n"
-        f"1-HOUR MARKET ANALYSIS\n\n"
         f"Market: {name}\n"
         f"Signal: {signal}\n"
         f"Trend: {trend}\n"
