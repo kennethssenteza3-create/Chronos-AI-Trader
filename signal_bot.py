@@ -49,6 +49,7 @@ def analyse(name, ticker):
     fast = float(ema50.iloc[-1])
     slow = float(ema200.iloc[-1])
     strength = float(rsi.iloc[-1])
+    previous_rsi = float(rsi.iloc[-2])
     volatility = float(atr.iloc[-1])
 
     confidence = min(95, int(50 + abs(fast - slow) / price * 1000))
@@ -56,26 +57,26 @@ def analyse(name, ticker):
     support = float(low.tail(50).min())
     resistance = float(high.tail(50).max())
 
-    if fast > slow and 50 < strength < 70:
-        signal = "BUY"
-        trend = "BULLISH"
-        entry = price
-        stop = entry - (1.5 * volatility)
-        target = entry + (3 * volatility)
+    if fast > slow and 50 < strength < 70 and strength > previous_rsi:
+    signal = "BUY"
+    trend = "BULLISH"
+    entry = price
+    stop = entry - (1.5 * volatility)
+    target = entry + (3 * volatility)
 
-    elif fast < slow and 30 < strength < 50:
-        signal = "SELL"
-        trend = "BEARISH"
-        entry = price
-        stop = entry + (1.5 * volatility)
-        target = entry - (3 * volatility)
+elif fast < slow and 30 < strength < 50 and strength < previous_rsi:
+    signal = "SELL"
+    trend = "BEARISH"
+    entry = price
+    stop = entry + (1.5 * volatility)
+    target = entry - (3 * volatility)
 
-    else:
-        signal = "WAIT"
-        trend = "NEUTRAL"
-        entry = price
-        stop = None
-        target = None
+else:
+    signal = "WAIT"
+    trend = "NEUTRAL"
+    entry = price
+    stop = None
+    target = None
         
     entry_text = f"{entry:.5f}" if entry is not None else "N/A"
     stop_text = f"{stop:.5f}" if stop is not None else "N/A"
