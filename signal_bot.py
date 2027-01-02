@@ -28,6 +28,16 @@ def analyse(name, ticker):
     ema50 = close.ewm(span=50, adjust=False).mean()
     ema200 = close.ewm(span=200, adjust=False).mean()
 
+    four_hour = close.resample("4h").last().dropna()
+
+    ema20_4h = four_hour.ewm(span=20, adjust=False).mean()
+    ema50_4h = four_hour.ewm(span=50, adjust=False).mean()
+
+    higher_trend = (
+    "BULLISH" if ema20_4h.iloc[-1] > ema50_4h.iloc[-1]
+    else "BEARISH"
+    )
+
     change = close.diff()
     gain = change.clip(lower=0).rolling(14).mean()
     loss = -change.clip(upper=0).rolling(14).mean()
