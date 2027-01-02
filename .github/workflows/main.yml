@@ -31,6 +31,6 @@ jobs:
 
       - name: Run trading script
         env:
-         TOKEN: ${{ secrets.TOKEN }}
-         CHAT_ID: ${{ secrets.CHAT_ID }}
+          TOKEN: ${{ secrets.TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
         run: python signal_bot.py
