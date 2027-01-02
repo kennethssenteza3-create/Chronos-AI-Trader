@@ -80,23 +80,25 @@ def analyse(name, ticker):
     entry_text = f"{entry:.5f}" if entry is not None else "N/A"
     stop_text = f"{stop:.5f}" if stop is not None else "N/A"
     target_text = f"{target:.5f}" if target is not None else "N/A"
+    risk_text = "1:2" if signal != "WAIT" else "N/A"
+    
 
     result = (
-        f"CHRONOS AI TRADER\n"
-        f"1-HOUR MARKET ANALYSIS\n\n"
-        f"{name}\n"
-        f"Signal: {signal}\n"
-        f"Trend: {trend}\n"
-        f"Confidence: {confidence}%\n"
-        f"Entry: {entry_text}\n"
-        f"Stop Loss: {stop_text}\n"
-        f"Take Profit: {target_text}\n"
-        f"Risk Reward: 1:2\n" if signal != "WAIT" else "Risk Reward: N/A\n"
-        f"Market price: {price:.5f}\n"
-        f"RSI: {strength:.2f}\n"
-        f"Support: {support:.5f}\n"
-        f"Resistance: {resistance:.5f}\n\n"
-        )
+    f"CHRONOS AI TRADER\n"
+    f"1-HOUR MARKET ANALYSIS\n\n"
+    f"Market: {name}\n"
+    f"Signal: {signal}\n"
+    f"Trend: {trend}\n"
+    f"Confidence: {confidence}%\n"
+    f"Entry: {entry_text}\n"
+    f"Stop Loss: {stop_text}\n"
+    f"Take Profit: {target_text}\n"
+    f"Risk Reward: {risk_text}\n"
+    f"Market price: {price:.5f}\n"
+    f"RSI: {strength:.2f}\n"
+    f"Support: {support:.5f}\n"
+    f"Resistance: {resistance:.5f}\n\n"
+)
 
     return result 
 
@@ -121,7 +123,7 @@ def main():
         timeout=20
     )
 
-    response.raise_for_status()
+   risk_text = "1:2" if signal != "WAIT" else "N/A" response.raise_for_status()
 
 if __name__ == "__main__":
     main()
