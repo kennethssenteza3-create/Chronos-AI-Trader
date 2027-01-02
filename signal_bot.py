@@ -99,6 +99,7 @@ def analyse(name, ticker):
         f"Market: {name}\n"
         f"Signal: {signal}\n"
         f"Trend: {trend}\n"
+        f"4-Hour Trend: {higher_trend}\n"
         f"Confidence: {confidence}%\n"
         f"Entry: {entry_text}\n"
         f"Stop Loss: {stop_text}\n"
