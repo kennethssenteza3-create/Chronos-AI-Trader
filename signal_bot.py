@@ -84,28 +84,21 @@ def analyse(name, ticker):
     result = (
         f"CHRONOS AI TRADER\n"
         f"1-HOUR MARKET ANALYSIS\n\n"
-        f"{market}\n"
+        f"{name}\n"
         f"Signal: {signal}\n"
         f"Trend: {trend}\n"
         f"Confidence: {confidence}%\n"
         f"Entry: {entry_text}\n"
         f"Stop Loss: {stop_text}\n"
         f"Take Profit: {target_text}\n"
+        f"Risk Reward: 1:2\n" if signal != "WAIT" else "Risk Reward: N/A\n"
         f"Market price: {price:.5f}\n"
         f"RSI: {strength:.2f}\n"
         f"Support: {support:.5f}\n"
         f"Resistance: {resistance:.5f}\n\n"
         )
 
-    if signal != "WAIT":
-        result += (
-            f"Entry: {entry:.5f}\n"
-            f"Stop Loss: {stop:.5f}\n"
-            f"Take Profit: {target:.5f}\n"
-            f"Risk Reward: 1:2\n"
-        )
-
-    return result
+    return result 
 
 def main():
     if not TOKEN or not CHAT_ID:
