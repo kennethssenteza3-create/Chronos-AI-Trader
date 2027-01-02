@@ -1,13 +1,13 @@
 name: Run Chronos AI Trader
 
 on:
-  push:
-    branches: [ "main" ]
-  schedule:
+ push:
+  branches: [ "main" ]
+ schedule:
     # Runs every hour (adjust as needed)
-        - cron: '0 * * * *' # Runs every hour
+  - cron: '0 * * * *' # Runs every hour
 
-  workflow_dispatch: # Allows manual runs from the Actions tab
+ workflow_dispatch: # Allows manual runs from the Actions tab
 
 jobs:
   run-bot:
