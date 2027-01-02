@@ -101,7 +101,7 @@ else:
     f"Resistance: {resistance:.5f}\n\n"
 )
 
-    return result 
+return result 
 
 def main():
     if not TOKEN or not CHAT_ID:
