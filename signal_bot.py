@@ -3,8 +3,8 @@ import requests
 import yfinance as yf
 import pandas as pd
 
-TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+TOKEN = os.getenv("TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
 
 MARKETS = {
     "EURUSD": "EURUSD=X",
